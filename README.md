@@ -9,6 +9,10 @@ https://github.com/user-attachments/assets/0e84e25f-d0c4-4991-81cf-005009866c6f
 
 ## Screenshots
 
+| First-steps tips card in the sandbox (cream default text, rounded buttons) |
+| :---: |
+| ![Sandbox main menu with the 3-page UI EDITOR TIPS card, BACK / NEXT / GOT IT](reference_screenshots/updated_sandbox.png) |
+
 | Live F11 Font Editor (per-element font picker) | Button Roundness (in-game result) | Button Roundness (ROUND slider in the F11 editor) |
 | :---: | :---: | :---: |
 | ![F11 font editor showing the new font families](reference_screenshots/ui_editor_font_editor.png) | ![Rounded buttons in the game](reference_screenshots/ui_editor_button_roundness_update_1.png) | ![F11 editor panel with the ROUND corner-radius slider](reference_screenshots/ui_editor_button_roundness_update_2.png) |
@@ -56,6 +60,14 @@ Run `love . --sandbox`, press **F11**, click any title, button or hint on **any*
 * **ROUND** is a slider (0 to 40) for a button's corner radius. Buttons ship at **12**; drag to 0 for square corners. Set the project-wide default with `buttonRadius` in `ultimate_ui/config.lua`.
 * **MOVE** is a slider under ROUND (Tab reaches it) that slides the selected **button, row, title or hint** up or down along its center axis, from -400 to +400 in 1080p pixels, with 0 in the middle. X stays locked to the center, and the text, hit-box and pop-in move together with the box. Use Up/Down (Shift = 10) for fine steps; Backspace or clicking the number resets it. Works on every page: main, pause, Settings, Keyboard, Controller, Other, Textures and Loading, plus the HUD title. Moving a title does not drag its subtitle with it.
 * The position is saved as `dy` on the element and exported with the page (`ui/main_menu.lua`, `ui/pause_menu.lua`, `ui/hud_screen.lua`, or `ui/page_texts.lua` for the hand-coded pages).
+
+### Button shapes, text color and the first-steps tips
+
+* **SHAPE / FILL / ALPHA** (F11 editor, buttons only, after ROUND in the Tab order): **SHAPE** steps `round` (default) / `triangle` (pointed ends) / `none` (just the text, underlined when selected or hovered). **FILL** is the button's own `#RRGGBB` (empty = the template grey) and **ALPHA** makes the box and outline see-through while the text stays solid. They are plain fields (`shape`, `fill`, `shapeAlpha`) on a stack item or on a row in `ui/page_texts.lua`, exported by Ctrl+E like text / color / font / radius.
+* **`textColor`** in `config.lua` is the default color of ALL menu / HUD text (ships cream, `{ 0.96, 0.93, 0.82 }`; `"rainbow"` brings the old animated look). Anything with its own color keeps it.
+* **Menus are click-only with mouse and keyboard**: Up / Down / Enter no longer press buttons, so typing never triggers one. Esc still goes back, keys are still used for rebinding, and a connected gamepad drives the menus with the D-pad + A (the selection highlight only shows while a gamepad is connected).
+* **Fullscreen is the default** (`config.fullscreen = true`, the FULLSCREEN row defaults to ON, `conf.lua` starts fullscreen).
+* **First-steps tips**: a 3-page card (top-left, `BACK` / `NEXT` / `GOT IT`) shows in the editor while your pages are still the defaults. It explains F1 / F11 / F5, Ctrl+E / Ctrl+Shift+E and the pre-wired support files. `GOT IT` hides it for the session, and it never shows once you have saved an edit. Reword it in `ultimate_ui/sandbox/tutorial.lua`.
 
 ## F1 Helper Menu: Feature Stack
 
@@ -125,7 +137,7 @@ Every module can also be required directly, e.g. `require("ultimate_ui.keybinds"
 
 Two sounds are wired up out of the box, with examples in `ultimate_ui/sounds/`:
 
-* **Button click:** every menu button (mouse click, Enter, gamepad A, Esc / B for "back") plays `ui.ogg`.
+* **Button click:** every menu button (mouse click, gamepad A, Esc / B for "back") plays `ui.ogg`.
 * **Loading screen:** `loading.ogg` plays when PLAY starts the loading screen, and **the screen lasts exactly as long as the sound**.
 
 To use your own, drag a file named `ui` and/or `loading` (`.ogg`, `.mp3` or `.wav`) into `ultimate_ui/sounds/`. It

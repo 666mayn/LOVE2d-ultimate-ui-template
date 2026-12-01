@@ -39,6 +39,7 @@ Every screen export is a **whole screen file, not a fragment**. It keeps providi
 - `{config.title}` in a text stays **live** (it follows `ultimate_ui/config.lua`); type over it to make it fixed text.
 - The sandbox's test background and dim are **not** written into an export unless you picked them
   yourself (**B**, **[ ]**, **- =**). If you did, ship the `ultimate_ui/background/` folder with your game.
+- Button **shape / fill / alpha** edits (SHAPE, FILL and ALPHA in the editor) export along with text, color, font and roundness, in the screen files and in `page_texts.lua`.
 - Only pages built from `ui/widgets.lua` are exported (main menu, pause menu and the in-game HUD so far).
 - If the project folder can't be written (running from a `.love`), exports go to the save folder (**F9**) and the
   on-screen message says so.

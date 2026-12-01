@@ -33,12 +33,22 @@ local config = {
     -- 3) One single element: put  font = "fibberish"  on that widget / stack item in its ui/*.lua
     --    screen file (see ui/widgets.lua). It beats its role and the project font.
 
+    -- TEXT COLOR. The default color of ALL editable text in the menus / HUD (titles, buttons, rows,
+    -- hints, stats): one solid color, so every page matches. { r, g, b } with each 0..1, or "rainbow"
+    -- for the animated rainbow everywhere. Ships as cream. Any single text can still be set to any color
+    -- or to "rainbow" (F11 editor's COLOR field, or color = ... in a ui/*.lua screen / page_texts.lua).
+    -- Other ideas:  white { 1, 1, 1 }   grey { 0.69, 0.69, 0.69 }
+    textColor = { 0.96, 0.93, 0.82 },
+
     -- BUTTON CORNERS. Rounded corners for every button / row in the menus, in 1080p reference pixels
     -- (scaled with the window like every other size). Ships at 12; 0 = square. A single button can override it with
     -- radius = 12 on its stack item in a ui/*.lua screen (or in ui/page_texts.lua for the hand-coded
     -- pages); the F11 editor's ROUND slider writes that for you. Anything above half the button's
     -- height just makes a pill.
     buttonRadius = 12,
+    -- Per button you can also pick a SHAPE ("round" / "triangle" / "none"), its own FILL color and how
+    -- see-through the box is (shapeAlpha) -- on the stack item, or with the F11 editor's SHAPE / FILL / ALPHA
+    -- fields. See ui/widgets.lua and ui/helpers.lua (drawButtonBox). Round is the default.
 
     -- STARTUP INTRO. nil (or an empty list {}) = play every .ogv in ultimate_ui/intro_clips/ (nested
     -- folders fine, path order): replace the file, or add intro2.ogv, and that's it. A list of paths plays exactly those
@@ -70,7 +80,7 @@ local config = {
     -- Wired to Settings -> Other (see other_settings.lua)
     screenShakeIntensity = 1.0, -- multiply your shake magnitude by this (0 disables it)
     showFPS = false,            -- hud.drawFPS() only draws when this is true
-    fullscreen = false,         -- mirrored by the FULLSCREEN row; conf.lua starts windowed
+    fullscreen = true,          -- mirrored by the FULLSCREEN row; conf.lua should start fullscreen (t.window.fullscreen = true)
 }
 
 return config

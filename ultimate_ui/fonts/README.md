@@ -46,3 +46,4 @@ The all-fonts override (5) beats all of that while it is on. An unknown name pri
 
 **Licensing:** each family keeps its own license file next to it. Keep the license of every font you ship, and delete
 the folders (with their licenses) of fonts you do not use. BoldPixels is CC BY-SA 4.0.
+JetBrains Mono (`font_jetbrains/`) is SIL OFL 1.1 -- its `OFL.txt` stays in that folder; keep it if you ship the font.

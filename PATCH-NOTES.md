@@ -5,6 +5,21 @@ Status: every menu is editable in the F11 editor, and the export workflow (alway
 
 This file is the running record of what changed and why, so work can pick up where it left off.
 
+## Patch: Monolith editor work merged in (shapes, text color, click-only menus, first-steps tips)
+
+Everything Monolith changed inside `ultimate_ui/` is now in the template; the template's own newer work (nested `src/`, intro-clip wiring,
+custom cursor) is untouched, and the editor workflow, hotkeys and exports behave as before.
+
+* **Button shapes**: `shape` (`round` / `triangle` / `none`), `fill` ({r,g,b}) and `shapeAlpha` (0..1) on stack items and `page_texts.lua` rows; every page draws its boxes through `helpers.drawButtonBox`. New SHAPE / FILL / ALPHA fields in the F11 panel (Tab order: TEXT, COLOR, FONT, ROUND, SHAPE, FILL, ALPHA, MOVE).
+* **Default text color**: `config.textColor` (cream) + `helpers.textColor()`; texts with no color use it, `"rainbow"` is still available per text or globally.
+* **Click-only menus**: Up / Down / Enter removed from mouse + keyboard menus; the selection highlight shows only with a gamepad (`helpers.controllerConnected`, `helpers.selectionVisible`).
+* **Fullscreen by default**: `config.fullscreen = true`, FULLSCREEN row default ON, `conf.lua` starts fullscreen; `other_settings.syncFullscreen(on)` lets a host mirror the row without touching the window.
+* **First-steps tips**: `sandbox/tutorial.lua`, 3 pages with BACK / NEXT / GOT IT, only while the defaults are unedited (`editor.hasEdits()`).
+* **Editor host hooks**: `sandbox.attach{ host, onRestart, exportDir, exportMirror, onExported, watchRoot, hintsOn, hintState, onHintDismiss }`, `editor.setExportTarget`, `watcher.start(ignore, root)`. Plain `love . --sandbox` is unchanged.
+* **Updated defaults**: main / pause / HUD / loading screens and the Settings, Keyboard, Controller, Other and Textures pages carry the new defaults.
+* **Fonts**: JetBrains Mono added under `fonts/font_jetbrains/` (SIL OFL 1.1, license included).
+* **Tests**: `tests/test_ui_*.lua` (editor, shape, tutorial, pages, selection visibility). Run from the project root with Lua 5.3+ (`lua tests/test_ui_shape.lua`).
+
 ---
 
 ## Patch: button corner radius (ROUND slider) + Shift+F "change every font"
